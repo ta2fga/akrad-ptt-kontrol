@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='ptt_arayuz',
+    name='AKRAD_PTT_Kontrol',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

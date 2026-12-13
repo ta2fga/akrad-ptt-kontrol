@@ -1,24 +1,27 @@
 # AKRAD PTT Kontrol
 
-Seri port (USB-Seri dönüştürücü) üzerinden RTS pinini kullanarak telsizin PTT'sini
-(mandal) kontrol eden basit bir Windows masaüstü uygulaması. Telsizle ses testi için
-test tonu gönderme özelliği içerir.
+Seri port (USB-Seri dönüştürücü) üzerinden RTS/DTR hattıyla telsizin PTT'sini (mandal)
+kontrol eden, telsiz ses testleri ve gönderimleri için Windows masaüstü uygulaması.
 
 ## Özellikler
 
-- Bağlı COM portlarını listeleme ve seçme
-- Tek tuşla TX / RX geçişi (RTS pini üzerinden)
-- **Test tonu gönderme**
-  - Bas: 300, 400, 500 Hz
-  - Orta: 800, 1000, 1500 Hz
-  - Tiz: 2000, 2500, 3000 Hz
-  - Süre: 3 / 5 / 10 / 30 sn veya sürekli
-  - Seviye ayarı (%5 – %100)
-  - Otomatik PTT: ton başlamadan PTT basılır (300 ms TX gecikmesi), ton bitince bırakılır
-  - Tarama: tüm tonları sırayla 1,5 sn'lik adımlarla gönderir (frekans tepkisi testi)
+| Sekme | Özellikler |
+|---|---|
+| Üst kısım | Port seçimi, büyük PTT düğmesi, TX süre sayacı ve TOT geri sayımı, giriş seviye göstergesi |
+| Test Tonu | Bas 300/400/500, Orta 800/1000/1500, Tiz 2000/2500/3000 Hz; süre ve seviye; tüm tonları tarama; iki ton (700+1900 Hz) doğrusallık testi |
+| Mikrofon / Kayıt | Bilgisayar mikrofonundan telsize konuşma (kazanç ayarlı); telsizden gelen sesi WAV olarak kaydetme |
+| Tanıtım / Gönder | Çağrı işareti tanıtımı (Mors/CW veya kayıtlı ses dosyası), gönderimlerin sonuna otomatik tanıtım; DTMF; WAV ses dosyası gönderme; SSTV resim gönderme (Martin M1, Scottie S1, Robot 36, resme çağrı işareti yazma) |
+| TX Kaydı | Her yayının başlangıç zamanı, süresi ve türü; günlük toplam; `tx_kayit.csv` dosyasına kayıt |
+| Ayarlar | Ses çıkış ve giriş aygıtı seçimi, PTT hattı RTS / DTR / RTS+DTR, ters mantık, açılışta otomatik bağlanma, zaman aşımı (TOT), PTT gecikmeleri |
 
-Ton, Windows'un **varsayılan ses çıkış aygıtından** çalınır. Telsize bağlı ses kartını
-(ör. USB ses kartı) Windows ses ayarlarından varsayılan çıkış yapın.
+**Kısayollar:** Boşluk tuşu basılı tutulduğu sürece TX (bas-konuş; istenirse mikrofon da aktarılır),
+Esc ile her şey durur ve PTT hemen bırakılır.
+
+**Güvenlik:** Zaman aşımı (varsayılan 180 sn) dolunca PTT kendiliğinden bırakılır. Port, telsizin
+açılışta kısa süre TX'e geçmemesi için RTS/DTR düşükken açılır.
+
+Ayarlar (`ayarlar.json`), TX kaydı (`tx_kayit.csv`) ve RX kayıtları (`kayitlar/`) uygulamanın
+yanında tutulur.
 
 > Bas tonlar 300 Hz'den başlar: telsizlerin ses bandı ~300–3000 Hz'dir, daha alçak
 > frekanslar CTCSS (subton) filtresine takılır ve test için anlamlı olmaz.
@@ -34,13 +37,20 @@ python ptt_arayuz.py
 
 ```powershell
 pip install pyinstaller
-pyinstaller ptt_arayuz.spec
+python -m PyInstaller ptt_arayuz.spec
 ```
 
-Çıktı `dist/ptt_arayuz.exe` olarak oluşur.
+Çıktı `dist/AKRAD_PTT_Kontrol.exe` olarak oluşur.
+
+## Dosyalar
+
+- `ptt_arayuz.py` – arayüz, PTT, TOT, kayıt defteri, ayarlar
+- `ses_motoru.py` – ses aygıtları, çalma, mikrofon aktarımı, kayıt; ton, iki ton, DTMF, CW üreteçleri
+- `sstv.py` – SSTV kodlayıcı (Martin M1, Scottie S1, Robot 36)
+- `telsiz_tetikleme.py` – komut satırından basit PTT testi (COM3, 30 sn TX)
 
 ## Donanım
 
-RTS pini bir BJT transistörü sürer; transistör iletime geçince telsizin PTT hattını
-toprağa çeker. `telsiz_tetikleme.py` aynı mantığı komut satırından test etmek için
-basit bir örnektir (COM3, 30 sn TX).
+RTS (veya DTR) pini bir BJT transistörü sürer; transistör iletime geçince telsizin PTT hattını
+toprağa çeker. Telsizin ses girişine bilgisayarın (veya USB ses kartının) çıkışı, ses çıkışına
+ise bilgisayarın girişi bağlanır.

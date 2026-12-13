@@ -3,3 +3,6 @@ dist/
 __pycache__/
 *.pyc
 *.wav
+ayarlar.json
+tx_kayit.csv
+kayitlar/
