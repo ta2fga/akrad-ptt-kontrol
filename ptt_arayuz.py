@@ -1,5 +1,12 @@
-"""AKRAD PTT Kontrol - seri port üzerinden telsiz PTT kontrolü, test tonları,
-mikrofon aktarımı, RX kaydı, çağrı işareti tanıtımı, DTMF, ses dosyası ve SSTV gönderimi."""
+"""ptt_arayuz.py — AKRAD PTT Kontrol tkinter arayüzü ve uygulama girişi.
+
+Ne işe yarar: Seri port (RTS/DTR) ile telsiz PTT'sini kontrol eder; test tonu, mikrofon aktarımı,
+RX kaydı, çağrı işareti tanıtımı, DTMF, ses dosyası ve SSTV gönderimi sekmelerini sunar.
+Bağlantılar: ses işleri ses_motoru.py'ye, SSTV kodlama sstv.py'ye devredilir; ptt_arayuz.spec
+ile PyInstaller EXE'si üretilir. Ayarlar ayarlar.json'a, TX kaydı dosyaya yazılır (depoya girmez).
+Önemli: PTT her hata yolunda ve kapanışta bırakılmalı (AGENTS.md §4); uzun işler iş parçacığında.
+Test: python ptt_arayuz.py (otomatik test yok; gerçek telsizle veya sahte portla deneyin).
+"""
 import csv
 import datetime as dt
 import json

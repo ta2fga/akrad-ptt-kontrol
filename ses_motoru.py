@@ -1,4 +1,8 @@
-"""Ses motoru: telsize ses gönderme (TX) ve telsizden ses alma (RX) işlemleri.
+"""ses_motoru.py — ses aygıtları, çalma/aktarma/kayıt ve ton/DTMF/CW üreteçleri.
+
+Bağlantılar: ptt_arayuz.py kullanır; sounddevice + numpy üzerine kuruludur. Otomatik test yok.
+
+Ses motoru: telsize ses gönderme (TX) ve telsizden ses alma (RX) işlemleri.
 
 Bu modül iki bölümden oluşur:
 

@@ -1,3 +1,8 @@
+"""telsiz_tetikleme.py — COM3 üzerinde RTS ile 30 sn PTT deneyen basit komut satırı betiği.
+
+Bağlantılar: bağımsızdır (pyserial). Port ve süre koda gömülü; hata yolunda PTT bırakma garantisi
+yok (ptt_arayuz.py bunu yapar). Yalnızca donanım denemesi içindir.
+"""
 import serial
 import time
 

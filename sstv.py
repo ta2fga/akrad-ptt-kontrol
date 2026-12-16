@@ -1,4 +1,8 @@
-"""SSTV kodlayıcı (görüntü -> ses).
+"""sstv.py — görüntüden SSTV sesi üreten kodlayıcı (ptt_arayuz.py çağırır).
+
+Bilinen eksik: otomatik test yok; alıcı tarafında elle doğrulanır.
+
+SSTV kodlayıcı (görüntü -> ses).
 
 Desteklenen modlar: Martin M1, Scottie S1, Robot 36.
 
